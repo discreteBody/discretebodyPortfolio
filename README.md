@@ -1,48 +1,36 @@
+# Narasimha Sai Chilmakuri — Portfolio
 
-# Backend Engineer Portfolio
+Personal site of Narasimha Sai Chilmakuri, SDE-2 backend engineer at Raymedis (Java 21, Spring Boot, AWS, Kafka, gRPC).
 
-Professional portfolio of **Narasimha Sai Chilmakuri** - Backend Engineer & SDE I specializing in distributed systems, microservices architecture, and Java development.
+**Live:** https://narasimhasaichilmakuri.netlify.app
 
-## Overview
+## Stack
 
-This portfolio showcases:
-- **Distributed Systems** - Event-driven microservices, system design patterns, scalable architecture
-- **Backend Development** - Java Spring Boot, high-throughput systems, API design
-- **Production Experience** - SDE roles, microservices deployment, performance optimization
-- **Key Projects** - LinkedIn-like platform, URL shortening service, observability suite
+React 19 · TypeScript · Tailwind CSS v4 · Vite, deployed on Netlify.
 
-## Tech Stack
+The page is pre-rendered at build time (`src/entry-server.tsx` + `scripts/prerender.mjs`), so search engines and link previews get the full HTML without running JavaScript. The browser then hydrates it.
 
-- **Backend**: Java, Spring Boot, Microservices, Kafka, Redis
-- **Data**: PostgreSQL, MySQL, MongoDB, Neo4j, Elasticsearch
-- **DevOps**: Docker, Kubernetes, AWS, CI/CD pipelines
-- **Tools**: Linux, Git, Jenkins, Maven, Gradle
+## Editing content
 
-## Quick Start
+All text lives in [`src/data/profile.ts`](src/data/profile.ts): experience, projects, skills, links. Components only render it.
 
-**Requirements**: Node.js 16+
+To show the Resume button, add `public/resume.pdf` and set `RESUME_URL = '/resume.pdf'` in that file.
+
+## Run locally
+
+Requires Node.js 20+.
 
 ```bash
-# Install dependencies
 npm install
-
-# Run development server
-npm run dev
-
-# Build for production
-npm run build
+npm run dev      # http://localhost:3000
+npm run build    # type-check, build and pre-render into dist/
+npm run preview  # serve dist/
 ```
 
-## Projects
+## SEO
 
-- **Bandhan** - Distributed LinkedIn-like connections platform with Neo4j graph queries
-- **URL Shortener** - High-performance service with sub-millisecond latency
-- **Smart Expense Splitter** - Graph-based debt simplification with optimistic locking
-- **Tourism Platform** - Microservices-based booking system
-- **Monitoring Suite** - Observability solution using Prometheus & Grafana
-
-## Connect
-
-- **LinkedIn**: [discretebody](https://www.linkedin.com/in/discretebody/)
-- **GitHub**: [@discretebody](https://github.com/discretebody)
-- **Resume**: [View PDF](https://drive.google.com/file/d/1rEyc3fk9kiQYPLbWiX8r4rF2FJfL2xdz/view?usp=sharing)
+- Pre-rendered HTML, one `h1`, semantic sections
+- Title, description, canonical URL, Open Graph and Twitter card with a 1200×630 preview image
+- JSON-LD `ProfilePage` / `Person` structured data with `sameAs` links
+- `robots.txt`, `sitemap.xml`, Google Search Console verification file
+- Self-hosted fonts, long-lived caching for hashed assets (`netlify.toml`)
